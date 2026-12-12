@@ -1,4 +1,11 @@
-const API_BASE_URL = (import.meta.env.VITE_API_URL || 'http://localhost:3000').replace(/\/+$/, '');
+const DEFAULT_PROD_API = 'https://tp-3-build-an-e-commerce-backend.onrender.com';
+const isLocalHost =
+  typeof window !== 'undefined' &&
+  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || (isLocalHost ? 'http://localhost:3000' : DEFAULT_PROD_API)
+).replace(/\/+$/, '');
 
 const normalizeProduct = (p) => ({
   ...p,
