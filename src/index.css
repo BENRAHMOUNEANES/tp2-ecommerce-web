@@ -1696,3 +1696,19 @@ button, input {
     transition-duration: 0.01ms !important;
   }
 }
+
+.tn-modal-input {
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 150ms ease;
+}
+
+.tn-modal-input:focus {
+  border-color: var(--tn-primary);
+}

@@ -32,20 +32,7 @@ export const CATEGORIES = [
 ];
 
 export const PRODUCTS = [
-  {
-    id: 1,
-    name: "iPhone 15 Pro",
-    category: "Smartphones",
-    price: 999.00,
-    oldPrice: 1180.00,
-    discount: "-15%",
-    description: "Châssis en titane de qualité aérospatiale, puce A17 Pro ultra-puissante et système photo professionnel avancé.",
-    rating: 5.0,
-    reviews: 124,
-    stock: 12,
-    badge: "Populaire",
-    image: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=600&q=80"
-  },
+
   {
     id: 2,
     name: "MacBook Air M2",

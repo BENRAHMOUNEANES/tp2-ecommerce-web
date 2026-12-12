@@ -5,10 +5,13 @@ export default function ProductList({
   products,
   selectedCategory,
   onResetFilters,
-  onToast
+  onToast,
+  loading = false,
+  error = null,
+  onRetry,
 }) {
   const [currentPage, setCurrentPage] = useState(0);
-  const itemsPerPage = 8;
+  const itemsPerPage = 12;
   const totalPages = Math.ceil(products.length / itemsPerPage);
 
   const displayedProducts = products.slice(
@@ -60,8 +63,29 @@ export default function ProductList({
           )}
         </div>
 
-        {/* Empty State */}
-        {products.length === 0 ? (
+        {/* Loading / Error / Empty State */}
+        {loading ? (
+          <div className="tn-empty-catalog">
+            <div className="tn-empty-icon">⏳</div>
+            <h3>Chargement des produits depuis le backend...</h3>
+            <p>Connexion à l&apos;API REST DzTech Store en cours.</p>
+          </div>
+        ) : error ? (
+          <div className="tn-empty-catalog">
+            <div className="tn-empty-icon">⚠️</div>
+            <h3>Impossible de charger le catalogue</h3>
+            <p>{error}</p>
+            {onRetry && (
+              <button
+                type="button"
+                className="tn-btn-primary"
+                onClick={onRetry}
+              >
+                Réessayer
+              </button>
+            )}
+          </div>
+        ) : products.length === 0 ? (
           <div className="tn-empty-catalog">
             <div className="tn-empty-icon">🔍</div>
             <h3>Aucun produit trouvé</h3>

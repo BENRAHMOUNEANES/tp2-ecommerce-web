@@ -1,7 +1,7 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
 
-export default function Navbar({ onOpenCart, searchQuery, onSearchChange }) {
+export default function Navbar({ onOpenCart, onOpenAuth, user, searchQuery, onSearchChange }) {
   const totalQuantity = useSelector((state) => state.cart.totalQuantity);
 
   return (
@@ -61,7 +61,14 @@ export default function Navbar({ onOpenCart, searchQuery, onSearchChange }) {
             )}
           </div>
 
-          <button type="button" className="tn-icon-btn" aria-label="Mon profil">
+          <button
+            type="button"
+            className="tn-icon-btn"
+            onClick={onOpenAuth}
+            aria-label={user ? `Profil de ${user.name}` : 'Connexion / Mon profil'}
+            title={user ? `Connecté : ${user.name}` : 'Se connecter'}
+            style={user ? { borderColor: 'var(--tn-primary)', color: 'var(--tn-primary)', backgroundColor: 'var(--tn-primary-subtle)' } : undefined}
+          >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
               <circle cx="12" cy="7" r="4" />
