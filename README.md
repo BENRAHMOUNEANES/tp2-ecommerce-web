@@ -110,7 +110,33 @@ The reducer is a pure function following the standard `(state = initialState, ac
 
 ---
 
-## 6. How to Run the Application
+## 6. Backend Integration & Admin Dashboard (TD-TP 3 Connected)
+
+This React application is connected to the shared **DzTech Store REST API** (`https://tp-3-build-an-e-commerce-backend.onrender.com`) backed by **MongoDB Atlas**. Any product added, modified, or deleted in the Web Admin Dashboard immediately updates the shared MongoDB database and syncs with the React Native mobile app (TD-TP 5).
+
+### Admin Dashboard Access & Credentials
+1. Click the **Admin** button in the top navigation bar.
+2. Sign in using the default administrator account:
+   - **Username or Email:** `admin` *(or `admin@dztech.dz`)*
+   - **Password:** `Admin@DzTech2026`
+3. Once authenticated via JWT (`POST /api/auth/login`), you can:
+   - View live inventory statistics (total products, stock units, low-stock alerts, categories).
+   - **Create** new products (`POST /api/products`).
+   - **Edit** any product's name, category, price, old price, discount, badge, stock, image URL, or description (`PUT /api/products/:id`).
+   - **Delete** products (`DELETE /api/products/:id`).
+
+*(To override the default admin account in your backend environment, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `backend/.env` or Render Environment Variables.)*
+
+### Environment Variable (`VITE_API_URL`)
+- Local `.env`:
+  ```env
+  VITE_API_URL=https://tp-3-build-an-e-commerce-backend.onrender.com
+  ```
+- On Vercel: add `VITE_API_URL` in **Project Settings → Environment Variables** (falls back automatically to `https://tp-3-build-an-e-commerce-backend.onrender.com` in production builds).
+
+---
+
+## 7. How to Run the Application
 
 ### Prerequisites
 - Node.js (version 18 or newer)
@@ -144,7 +170,7 @@ The reducer is a pure function following the standard `(state = initialState, ac
 
 ---
 
-## 7. Screenshots
+## 8. Screenshots
 
 ### 1. Catalog & Hero Section (Desktop)
 ![Catalog & Hero](screenshots/01_home_catalog.png)

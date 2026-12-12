@@ -45,7 +45,11 @@ export async function fetchProducts() {
   return list.map(normalizeProduct);
 }
 
-export async function loginUser(email, password) {
+export async function loginUser(identifier, password) {
+  const cleaned = (identifier || '').trim();
+  // Allow entering username "admin" directly in addition to full email
+  const email = cleaned.toLowerCase() === 'admin' ? 'admin@dztech.dz' : cleaned;
+
   const res = await request('/api/auth/login', {
     method: 'POST',
     body: JSON.stringify({ email, password }),
@@ -75,6 +79,23 @@ export async function createProduct(productData, token) {
     body: JSON.stringify(productData),
   });
   return normalizeProduct(res.data);
+}
+
+export async function updateProduct(productId, productData, token) {
+  const res = await request(`/api/products/${productId}`, {
+    method: 'PUT',
+    headers: { Authorization: `Bearer ${token}` },
+    body: JSON.stringify(productData),
+  });
+  return normalizeProduct(res.data);
+}
+
+export async function deleteProduct(productId, token) {
+  const res = await request(`/api/products/${productId}`, {
+    method: 'DELETE',
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  return res;
 }
 
 export { API_BASE_URL };

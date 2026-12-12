@@ -1,7 +1,16 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
 
-export default function Navbar({ onOpenCart, onOpenAuth, user, searchQuery, onSearchChange }) {
+export default function Navbar({
+  onOpenCart,
+  onOpenAuth,
+  onOpenAdmin,
+  user,
+  isAdmin,
+  showAdminDashboard,
+  searchQuery,
+  onSearchChange,
+}) {
   const totalQuantity = useSelector((state) => state.cart.totalQuantity);
 
   return (
@@ -60,6 +69,19 @@ export default function Navbar({ onOpenCart, onOpenAuth, user, searchQuery, onSe
               </button>
             )}
           </div>
+
+          <button
+            type="button"
+            className={`tn-admin-nav-btn ${showAdminDashboard ? 'active' : ''}`}
+            onClick={onOpenAdmin}
+            aria-label="Tableau de bord Administrateur"
+            title={isAdmin ? 'Ouvrir le tableau de bord Admin' : 'Connexion Admin'}
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            <span>{showAdminDashboard ? 'Boutique' : 'Admin'}</span>
+          </button>
 
           <button
             type="button"
